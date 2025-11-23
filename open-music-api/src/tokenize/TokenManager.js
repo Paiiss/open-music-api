@@ -21,6 +21,7 @@ const TokenManager = {
   verifyAccessToken: (accessToken) => {
     try {
       const payload = jwt.verify(accessToken, process.env.ACCESS_TOKEN_KEY);
+
       return payload;
     } catch (error) {
       throw new AuthenticationError('Access token tidak valid');

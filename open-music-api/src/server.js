@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const errorHandler = require('./middleware/errorHandler');
 
 // Import routes
@@ -9,11 +10,15 @@ const albumsRoutes = require('./routes/albums');
 const songsRoutes = require('./routes/songs');
 const playlistsRoutes = require('./routes/playlists');
 const collaborationsRoutes = require('./routes/collaborations');
+const exportsRoutes = require('./routes/exports');
 
 const app = express();
 
 // Middleware
 app.use(express.json());
+
+// Serve static files for uploaded covers
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 
 // Routes
 app.use('/users', usersRoutes);
@@ -22,12 +27,13 @@ app.use('/albums', albumsRoutes);
 app.use('/songs', songsRoutes);
 app.use('/playlists', playlistsRoutes);
 app.use('/collaborations', collaborationsRoutes);
+app.use('/export', exportsRoutes);
 
 // Root endpoint
 app.get('/', (req, res) => {
   res.json({
     status: 'success',
-    message: 'OpenMusic API v2',
+    message: 'OpenMusic API v3',
   });
 });
 
